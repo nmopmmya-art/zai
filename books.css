@@ -1,0 +1,739 @@
+body{
+    font-family: "Cairo", sans-serif;
+    margin: 0;
+    background: #faf7f4;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* HEADER */
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 80px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo{
+    position: absolute;
+    right: 30px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #5a3a1b;
+}
+
+/* NAVBAR */
+.navbar{
+    display: flex;
+    gap: 25px;
+}
+
+.navbar button{
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    background: transparent;
+    font-family: "Cairo", sans-serif;
+    position: relative;
+    padding: 8px 12px;
+    transition: 0.3s;
+    color: #333;
+}
+
+.navbar button:hover{
+    color: #a86a2a;
+    transform: translateY(-2px);
+}
+
+.navbar button::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #a86a2a;
+    transition: 0.3s;
+}
+
+.navbar button:hover::after{
+    width: 100%;
+}
+
+/* HERO SECTION */
+.hero{
+    width:100%;
+    height:500px;
+    overflow:hidden;
+    position:relative;
+}
+
+.hero img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter: brightness(0.7);
+    animation: zoomHero 10s ease-in-out infinite;
+}
+
+@keyframes zoomHero{
+    0%{
+        transform: scale(1);
+    }
+    50%{
+        transform: scale(1.08);
+    }
+    100%{
+        transform: scale(1);
+    }
+}
+.hero h3{
+    position:absolute;
+    top:45%;
+    left:50px;
+    transform:translateY(-50%);
+    color: white;
+    font-size:30px;
+    font-weight: bold;
+    max-width: 400px;
+}
+
+.hero button{
+    position: absolute;
+    top:65%;
+    left:50px;
+    font-size:18px;
+    padding:12px 22px;
+    border-radius:30px;
+    cursor:pointer;
+    background: linear-gradient(135deg, #8b5e34, #c08a4a);
+    color:white;
+    border:none;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+.cards{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 70px;
+}
+
+.card{
+    width: 280px;
+    height: 360px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* الصورة تغطي الكرت بالكامل */
+.card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.4s;
+}
+
+/* طبقة النص */
+.overlay{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    color: white;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.85),
+        rgba(0,0,0,0.2),
+        transparent
+    );
+}
+
+/* العنوان */
+.overlay h2{
+    margin: 0;
+    font-size: 20px;
+}
+
+/* الوصف مخفي بالبداية */
+.overlay p{
+    margin: 5px 0 0;
+    font-size: 14px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+/* عند المرور */
+.card:hover img{
+    transform: scale(1.1);
+}
+
+.card:hover .overlay p{
+    opacity: 1;
+    max-height: 100px;
+}
+.reading-section{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 60px 10%;
+    margin-top: 50px;
+    background: #faf7f4;
+    flex-wrap: wrap;
+}
+
+/* النص */
+.reading-section .text{
+    flex: 1;
+}
+
+.reading-section h2{
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #5a3a1b;
+}
+
+.reading-section p{
+    font-size: 18px;
+    color: #555;
+    line-height: 1.7;
+    max-width: 450px;
+}
+
+/* الزر */
+.reading-section button{
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #8b5e34, #c08a4a);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reading-section button:hover{
+    transform: scale(1.05);
+}
+
+/* الصورة */
+.reading-section .image{
+    flex: 1;
+    text-align: center;
+}
+
+.reading-section img{
+    width: 100%;
+    max-width: 400px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.footer{
+    background: #1f1a17;
+    color: white;
+    margin-top: 60px;
+    padding: 20px 0; /* 🔥 كان أكبر وصار أصغر */
+    font-family: "Cairo", sans-serif;
+}
+
+/* الحاوية */
+.footer-container{
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 10px 8%; /* 🔥 تقليل padding */
+}
+
+/* كل صندوق */
+.footer-box{
+    flex: 1;
+    min-width: 180px;
+}
+
+/* العناوين */
+.footer-box h2{
+    font-size: 18px; /* 🔥 أصغر شوي */
+    margin-bottom: 8px;
+    color: #c08a4a;
+}
+
+/* النص */
+.footer-box p,
+.footer-box li{
+    font-size: 13px; /* 🔥 أصغر */
+    color: #ddd;
+    line-height: 1.5;
+}
+
+/* القائمة */
+.footer-box ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-box li{
+    margin-bottom: 4px;
+}
+
+/* الأسفل */
+.footer-bottom{
+    text-align: center;
+    padding: 10px; /* 🔥 أصغر */
+    margin-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px;
+    color: #aaa;
+}
+
+.books{
+    display: none;
+    padding: 40px 10%;
+    background: #f5f1eb;
+    min-height: 100vh;
+    animation: openBook 0.8s ease;
+}
+
+/* زر الرجوع */
+.back-home{
+    padding: 10px 18px;
+    border: none;
+    background: #5a3a1b;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.back-home:hover{
+    background: #3e2812;
+    transform: scale(1.05);
+}
+
+/* ترتيب الكتب */
+.category1,
+.category2,
+.category3,
+.category4{
+    display: flex;
+    gap: 20px;
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+    transition: 0.4s;
+}
+
+.category1 img,
+.category2 img,
+.category3 img,
+.category4 img{
+    width: 150px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+.category1:hover,
+.category2:hover,
+.category3:hover,
+.category4:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+}
+
+.category1:hover img,
+.category2:hover img,
+.category3:hover img,
+.category4:hover img{
+    transform: scale(1.05);
+}
+
+.category1 h1,
+.category2 h1,
+.category3 h1,
+.category4 h1{
+    font-size: 18px;
+    margin: 0;
+    color: #3e2812;
+}
+
+.category1 h3,
+.category2 h3,
+.category3 h3,
+.category4 h3{
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+}
+
+.category1 h5,
+.category2 h5,
+.category3 h5,
+.category4 h5{
+    font-size: 16px;
+    color: #5a3a1b;
+    margin-top: 10px;
+}
+/* CART PAGE */
+/* ===================== */
+/* CART PAGE */
+/* ===================== */
+
+.cart-page{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fff;
+    z-index: 9999;
+
+    transform: translateX(100%);
+    transition: 0.4s ease;
+
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* فتح السلة */
+.cart-page.active{
+    transform: translateX(0);
+}
+
+/* عنوان السلة */
+.cart-page h2{
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 20px;
+    color: #5a3a1b;
+}
+
+/* زر الرجوع */
+.back-cart{
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.back-cart:hover{
+    background: #333;
+    transform: scale(1.05);
+}
+
+/* قائمة العناصر */
+.cart-items{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* كل عنصر */
+.cart-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #eee;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.cart-item:hover{
+    transform: translateY(-2px);
+}
+
+/* اسم المنتج */
+.cart-item h4{
+    margin: 0;
+    font-size: 16px;
+    color: #222;
+}
+
+/* السعر */
+.cart-item p{
+    margin: 5px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* زر الحذف */
+.cart-item button{
+    background: red;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cart-item button:hover{
+    background: darkred;
+    transform: scale(1.05);
+}
+
+/* التحكم بالكمية */
+.qty{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.qty button{
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: #5a3a1b;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.qty button:hover{
+    background: #3e2812;
+    transform: scale(1.1);
+}
+
+.qty span{
+    font-weight: bold;
+}
+
+/* الإجمالي */
+.cart-items h3{
+    margin-top: 25px;
+    font-size: 20px;
+    color: #5a3a1b;
+}
+/* زر السلة */
+.cart-btn{
+    position: relative;
+    background: transparent;
+    border: none;
+    font-family: "Cairo", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px 12px;
+    color: #333;
+    transition: 0.3s;
+}
+
+/* حركة عند المرور */
+.cart-btn:hover{
+    color: #a86a2a;
+    transform: translateY(-2px);
+}
+
+/* عداد السلة */
+.cart-count{
+    position: absolute;
+    top: -6px;
+    right: -6px;
+
+    background: red;
+    color: white;
+
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    animation: pop 0.3s ease;
+}
+
+/* حركة ظهور العدّاد */
+@keyframes pop{
+    from{
+        transform: scale(0);
+        opacity: 0;
+    }
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+.toast{
+    position: fixed;
+    top: -80px; /* تبدأ خارج الشاشة فوق */
+    left: 50%;
+    transform: translateX(-50%);
+    background: #5a3a1b;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: 0.4s ease;
+    opacity: 0;
+    z-index: 99999;
+}
+
+/* عند الظهور */
+.toast.show{
+    top: 20px;   /* تنزل للأعلى بشكل أنيق */
+    opacity: 1;
+}
+/* ===================== */
+/* CART BUTTON (HEADER) */
+/* ===================== */
+
+.cart-btn{
+    position: relative;
+    background: transparent;
+    border: none;
+    font-family: "Cairo", sans-serif;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px 14px;
+    color: #333;
+    transition: 0.3s;
+    border-radius: 8px;
+}
+
+/* hover */
+.cart-btn:hover{
+    color: #a86a2a;
+    transform: translateY(-2px);
+    background: rgba(168, 106, 42, 0.08);
+}
+
+/* عداد السلة */
+.cart-count{
+    position: absolute;
+    top: -6px;
+    right: -6px;
+
+    background: #e63946;
+    color: white;
+
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    animation: pop 0.25s ease;
+}
+
+/* animation */
+@keyframes pop{
+    from{
+        transform: scale(0);
+        opacity: 0;
+    }
+    to{
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+.add-cart-btn{
+    border: none;
+    background: #f5e1cd;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+.add-cart-btn:hover{
+    background: #d4b08e;
+    transform: scale(1.08);
+}
+
+.add-cart-btn img{
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+.about-page{
+    display:none;
+    min-height:100vh;
+    padding:50px 10%;
+    background:#f5f1eb;
+    animation: fadeIn 0.5s ease;
+}
+
+.about-page h1{
+    color:#5a3a1b;
+    margin-bottom:20px;
+}
+
+.about-page h2{
+    color:#8b5e34;
+    margin-top:30px;
+}
+
+.about-page p{
+    font-size:18px;
+    line-height:1.8;
+    color:#444;
+}
+
+.back-about{
+    background:#5a3a1b;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    margin-bottom:30px;
+}
+
+.back-about:hover{
+    background:#3e2812;
+}
